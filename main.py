@@ -123,7 +123,7 @@ def main():
         config["solve_algo"] = val
 
     # Build Control Panel
-    win.add_slider("Grid Size", 5, 50, 10, on_size_change)
+    win.add_slider("Grid Size", 5, 100, 10, on_size_change)
     win.add_slider("Speed", -5, 5, 0, on_speed_change) 
     
     win.add_selector("Gen Algorithm", ["DFS", "Prims", "HuntAndKill"], "DFS", on_gen_algo_change)
