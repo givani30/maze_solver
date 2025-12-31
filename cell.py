@@ -14,6 +14,12 @@ class Cell:
         self.__y1 = -1
         self.__y2 = -1
         self.visited = False
+        
+        # Theme Colors
+        self.WALL_COLOR = "#00f2ff"  # Neon Cyan
+        self.BG_COLOR = "#1e1e1e"    # Dark Grey (matches canvas)
+        self.MOVE_COLOR = "#ff0055"  # Neon Red/Pink
+        self.UNDO_COLOR = "#444444"  # Grey
 
     def draw(self, x1, y1, x2, y2):
         self.__x1 = x1
@@ -24,33 +30,25 @@ class Cell:
         if self.__win is None:
             return
 
-        if self.has_left_wall:
-            line = Line(Point(x1, y1), Point(x1, y2))
-            self.__win.draw_line(line)
-        else:
-            line = Line(Point(x1, y1), Point(x1, y2))
-            self.__win.draw_line(line, "#d9d9d9")
+        # Draw Left Wall
+        line = Line(Point(x1, y1), Point(x1, y2))
+        color = self.WALL_COLOR if self.has_left_wall else self.BG_COLOR
+        self.__win.draw_line(line, color, width=2)
 
-        if self.has_right_wall:
-            line = Line(Point(x2, y1), Point(x2, y2))
-            self.__win.draw_line(line)
-        else:
-            line = Line(Point(x2, y1), Point(x2, y2))
-            self.__win.draw_line(line, "#d9d9d9")
+        # Draw Right Wall
+        line = Line(Point(x2, y1), Point(x2, y2))
+        color = self.WALL_COLOR if self.has_right_wall else self.BG_COLOR
+        self.__win.draw_line(line, color, width=2)
 
-        if self.has_top_wall:
-            line = Line(Point(x1, y1), Point(x2, y1))
-            self.__win.draw_line(line)
-        else:
-            line = Line(Point(x1, y1), Point(x2, y1))
-            self.__win.draw_line(line, "#d9d9d9")
+        # Draw Top Wall
+        line = Line(Point(x1, y1), Point(x2, y1))
+        color = self.WALL_COLOR if self.has_top_wall else self.BG_COLOR
+        self.__win.draw_line(line, color, width=2)
 
-        if self.has_bottom_wall:
-            line = Line(Point(x1, y2), Point(x2, y2))
-            self.__win.draw_line(line)
-        else:
-            line = Line(Point(x1, y2), Point(x2, y2))
-            self.__win.draw_line(line, "#d9d9d9")
+        # Draw Bottom Wall
+        line = Line(Point(x1, y2), Point(x2, y2))
+        color = self.WALL_COLOR if self.has_bottom_wall else self.BG_COLOR
+        self.__win.draw_line(line, color, width=2)
 
     def draw_move(self, to_cell: Cell, undo=False):
         point1 = Point((self.__x1 + self.__x2) // 2, (self.__y1 + self.__y2) // 2)
@@ -59,5 +57,7 @@ class Cell:
         )
         if self.__win is None:
             return
-        color = "gray" if undo else "green"
-        self.__win.draw_line(Line(point1, point2), color)
+        
+        color = self.UNDO_COLOR if undo else self.MOVE_COLOR
+        # Thicker line for the path
+        self.__win.draw_line(Line(point1, point2), color, width=4)
